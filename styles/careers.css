@@ -1,5 +1,6 @@
 /* ─── CAREERS PAGE ───
-   One narrow column: title, short text, application form.
+   One narrow column: title and short text. The application form opens in a
+   popup from the Apply buttons.
    Layers on top of service-page.css (sp-crumbs, sp-title, sp-lede, sp-btn-*).
    Every class here is crs-prefixed. */
 
@@ -53,7 +54,7 @@
 
 /* ═══ Role text ═════════════════════════════════════════════════════ */
 .crs-body {
-    padding: clamp(56px, 8vh, 80px) var(--section-x) 0;
+    padding: clamp(56px, 8vh, 80px) var(--section-x) var(--section-y);
 }
 
 .crs-h2 {
@@ -106,34 +107,114 @@
     color: var(--white);
 }
 
-/* ═══ Application form ══════════════════════════════════════════════ */
-.crs-apply {
-    padding: clamp(56px, 8vh, 80px) var(--section-x) var(--section-y);
-    /* The page already offsets anchors for the fixed nav; cancel the extra
-       section margin so #apply lands with the whole form on screen. */
-    scroll-margin-top: -40px;
+.crs-apply-btn {
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
 }
 
-.crs-apply-title {
-    margin-bottom: 20px;
+.crs-end { margin-top: 44px; }
+
+.crs-noscript { margin-top: 20px; }
+
+/* ═══ Application popup ═════════════════════════════════════════════ */
+/* Above the mobile menu (9750), below the cookie banner, which must always
+   stay reachable. */
+.crs-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(16px, 3vh, 40px) clamp(16px, 3vw, 32px);
 }
 
-/* White to match the form's own background, so there's no dark flash
-   between the placeholder and the loaded form. */
+.crs-modal[hidden] { display: none; }
+
+.crs-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(3, 3, 6, 0.8);
+    opacity: 0;
+    transition: opacity 0.24s var(--ease-out);
+}
+
+.crs-modal-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: min(820px, 100%);
+    height: min(860px, 100%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    background: #0b0b11;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.24s var(--ease-out), transform 0.24s var(--ease-out);
+}
+
+.crs-modal.is-open .crs-modal-backdrop,
+.crs-modal.is-open .crs-modal-panel {
+    opacity: 1;
+    transform: none;
+}
+
+.crs-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-shrink: 0;
+    padding: 12px 14px 12px 24px;
+}
+
+.crs-modal-title {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--white);
+}
+
+.crs-modal-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.76);
+    cursor: pointer;
+    transition: background 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+
+.crs-modal-close:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--white);
+}
+
+.crs-modal-close:focus-visible { outline-offset: -2px; }
+
+.crs-modal-close svg { width: 20px; height: 20px; }
+
+/* White to match the form, so there's no dark flash while it loads. */
 .crs-form {
     position: relative;
-    border-radius: 20px;
-    overflow: hidden;
+    flex: 1;
+    min-height: 0;
     background: #fff;
 }
 
-/* Sized to the screen on purpose. After submitting, the embed replaces itself
-   with a confirmation centred in its own frame; at full form height that
-   lands far above the submit button and the applicant sees blank white. */
+/* The embed scrolls inside itself, so its confirmation message is always
+   centred in view after submitting. */
 .crs-form-embed {
     width: 100%;
-    height: 820px;
-    height: clamp(460px, calc(100svh - 190px), 860px);
+    height: 100%;
 }
 
 .crs-form-status {
@@ -149,14 +230,16 @@
     color: #4a4a55;
 }
 
-.crs-form.is-ready .crs-form-status { display: none; }
-
+.crs-form.is-ready .crs-form-status,
 .crs-form.is-failed .crs-form-embed { display: none; }
 
-.crs-form.is-failed .crs-form-status {
-    position: static;
-    padding: 40px 24px;
-}
+/* The base stylesheet gives both html and body their own overflow, so both
+   have to be locked to hold the page still. */
+html.crs-locked,
+html.crs-locked body { overflow: hidden; }
+
+/* The floating cookie button would sit on top of the form's fields. */
+html.crs-locked .pm-consent-fab { visibility: hidden; }
 
 /* ═══ Footer links ══════════════════════════════════════════════════ */
 /* The shared footer never sets a font or layout on this row, so it falls
@@ -178,13 +261,16 @@
     .crs-actions { max-width: none; align-items: flex-start; }
     .crs-text, .crs-list { font-size: 16px; }
 
-    /* Give the form's own fields as much width as a phone allows. */
-    .crs-form {
-        margin-inline: calc(10px - var(--section-x));
-        border-radius: 16px;
+    .crs-modal { padding: 0; }
+    .crs-modal-panel {
+        height: 100%;
+        border: 0;
+        border-radius: 0;
     }
+    .crs-modal-head { padding-left: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
     html, body { scroll-behavior: auto; }
+    .crs-modal-backdrop, .crs-modal-panel { transition: none; }
 }
