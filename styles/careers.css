@@ -79,7 +79,8 @@
     text-wrap: pretty;
 }
 
-.crs-text + .crs-h2 {
+.crs-text + .crs-h2,
+.crs-h2--gap {
     margin-top: 44px;
 }
 
@@ -87,6 +88,11 @@
 .crs-form-status a {
     color: inherit;
     text-underline-offset: 3px;
+}
+
+.crs-must {
+    margin-bottom: 20px;
+    color: var(--white);
 }
 
 .crs-list {
