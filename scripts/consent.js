@@ -100,7 +100,7 @@
         }
         link = document.createElement('link');
         link.rel = 'stylesheet';
-        link.href = 'styles/consent.css';
+        link.href = '/styles/consent.css';
         link.setAttribute('data-pm-consent', '');
         function done() { if (!link.getAttribute('data-loaded')) { link.setAttribute('data-loaded', '1'); cb(); } }
         link.onload = done;

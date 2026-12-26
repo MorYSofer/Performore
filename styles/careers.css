@@ -1,6 +1,7 @@
-/* ─── CAREERS PAGE ───
-   One narrow column: title and short text. The application form opens in a
-   popup from the Apply buttons.
+/* ─── CAREERS PAGES ───
+   /careers lists the roles as cards; each role has its own page under
+   /careers/. One narrow column. On a role page the application form opens in
+   a popup from the Apply button.
    Layers on top of service-page.css (sp-crumbs, sp-title, sp-lede, sp-btn-*).
    Every class here is crs-prefixed. */
 
@@ -50,6 +51,115 @@
     width: 18px;
     height: 18px;
     flex-shrink: 0;
+}
+
+/* ═══ Role cards ════════════════════════════════════════════════════ */
+.crs-body--jobs { padding-top: clamp(40px, 6vh, 60px); }
+
+.crs-jobs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    list-style: none;
+}
+
+.crs-job {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+}
+
+.crs-job--open {
+    grid-column: 1 / -1;
+    padding: 32px 104px 32px 32px;
+    border-color: rgba(255, 255, 255, 0.16);
+    background: #101017;
+    transition: border-color 0.24s var(--ease-out), background 0.24s var(--ease-out);
+}
+
+.crs-job-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 28px;
+    margin-bottom: 18px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.crs-job-status svg { width: 14px; height: 14px; }
+
+.crs-job--open .crs-job-status {
+    background: rgba(29, 232, 181, 0.12);
+    color: var(--teal);
+}
+
+.crs-job-title {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+    color: rgba(255, 255, 255, 0.6);
+    text-wrap: balance;
+}
+
+.crs-job--open .crs-job-title { font-size: clamp(26px, 3.4vw, 36px); }
+
+.crs-job-link {
+    color: var(--white);
+    text-decoration: none;
+}
+
+/* The link covers its whole card. */
+.crs-job-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+}
+
+.crs-job-link:focus-visible { outline: none; }
+
+.crs-job-link:focus-visible::after {
+    outline: 2px solid var(--white);
+    outline-offset: 3px;
+}
+
+.crs-job-text {
+    margin: 10px 0 18px;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: -0.02em;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.crs-job-arrow {
+    position: absolute;
+    top: 50%;
+    right: 32px;
+    width: 44px;
+    height: 44px;
+    margin-top: -22px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .crs-job--open:hover {
+        border-color: rgba(192, 64, 230, 0.55);
+        background: #14141d;
+    }
+    .crs-job--open:hover .crs-job-arrow { transform: translateX(3px); }
 }
 
 /* ═══ Role text ═════════════════════════════════════════════════════ */
@@ -267,6 +377,12 @@ html.crs-locked .pm-consent-fab { visibility: hidden; }
     .crs-actions { align-items: flex-start; }
     .crs-text, .crs-list { font-size: 16px; }
 
+    .crs-jobs { grid-template-columns: 1fr; gap: 12px; }
+    .crs-job { padding: 22px; }
+    .crs-job--open { padding-bottom: 86px; }
+    .crs-job-text { font-size: 16px; }
+    .crs-job-arrow { top: auto; right: 22px; bottom: 22px; margin-top: 0; }
+
     .crs-modal { padding: 0; }
     .crs-modal-panel {
         height: 100%;
@@ -278,5 +394,5 @@ html.crs-locked .pm-consent-fab { visibility: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
     html, body { scroll-behavior: auto; }
-    .crs-modal-backdrop, .crs-modal-panel { transition: none; }
+    .crs-modal-backdrop, .crs-modal-panel, .crs-job--open, .crs-job-arrow { transition: none; }
 }

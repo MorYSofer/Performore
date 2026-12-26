@@ -5,6 +5,9 @@ RewriteEngine On
 RewriteCond %{THE_REQUEST} \s/+index\.html(?:[\s?]) [NC]
 RewriteRule ^index\.html$ / [R=301,L]
 
+RewriteCond %{THE_REQUEST} \s/+careers/index\.html(?:[\s?]) [NC]
+RewriteRule ^careers/index\.html$ /careers [R=301,L]
+
 RewriteCond %{THE_REQUEST} \s/+([^?\s]+)\.html(?:[?\s]) [NC]
 RewriteRule ^(.+)\.html$ /$1 [R=301,L,NE]
 
@@ -15,9 +18,16 @@ RewriteRule ^case-study-b2b-saas/?$ /case-studies/b2b-saas [R=301,L]
 RewriteRule ^case-study-ecommerce-appliances/?$ /case-studies/ecommerce-appliances [R=301,L]
 
 # Remove an accidental trailing slash from clean page URLs.
-RewriteRule ^(growth-strategy|algorithm-training|creative-strategy|media-buying|seo-geo|careers|privacy-policy|cookie-policy)/$ /$1 [R=301,L]
+RewriteRule ^(growth-strategy|algorithm-training|creative-strategy|media-buying|seo-geo|privacy-policy|cookie-policy)/$ /$1 [R=301,L]
 RewriteRule ^(case-studies/(?:b2b-saas|ecommerce-appliances))/$ /$1 [R=301,L]
+RewriteRule ^(careers/performance-marketing-specialist)/$ /$1 [R=301,L]
 
 # Internally serve the existing static HTML files at extensionless URLs.
-RewriteRule ^(growth-strategy|algorithm-training|creative-strategy|media-buying|seo-geo|careers|privacy-policy|cookie-policy)$ $1.html [L]
+RewriteRule ^(growth-strategy|algorithm-training|creative-strategy|media-buying|seo-geo|privacy-policy|cookie-policy)$ $1.html [L]
 RewriteRule ^case-studies/(b2b-saas|ecommerce-appliances)$ case-studies/$1.html [L]
+
+# /careers is also a real folder, and the server adds a trailing slash to
+# folder URLs. Serve both forms directly: redirecting /careers/ back to
+# /careers here could loop forever.
+RewriteRule ^careers/?$ careers/index.html [L]
+RewriteRule ^careers/(performance-marketing-specialist)$ careers/$1.html [L]

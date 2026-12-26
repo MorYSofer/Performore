@@ -37,8 +37,14 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://performore.co/careers</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://performore.co/careers/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://performore.co/careers/performance-marketing-specialist</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
